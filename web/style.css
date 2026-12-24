@@ -1,0 +1,117 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  background: #0a191e;
+  color: #f0faf8;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.app {
+  width: min(100%, 700px);
+  background: #112a30;
+  border: 1px solid #244b53;
+  border-radius: 20px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+h1 { margin: 0; font-size: 20px; }
+.sub { margin: 4px 0 0; font-size: 12px; color: #9fc4c2; }
+.badge {
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #23474f;
+}
+.badge.connecting { background: #8f6c1e; }
+.badge.listening { background: #146c4e; }
+.badge.speaking { background: #1b6d8f; }
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+select {
+  background: #0d2024;
+  color: #effaf8;
+  border: 1px solid #2c5a63;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: inherit;
+}
+.pill {
+  margin-left: auto;
+  background: #0d2024;
+  border: 1px solid #264c54;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  color: #b7dad7;
+}
+.banner {
+  background: #4e1f27;
+  border: 1px solid #8a3643;
+  color: #ffdfe3;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.transcript {
+  height: 360px;
+  overflow-y: auto;
+  background: #0a1b1f;
+  border: 1px solid #20424a;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.msg { max-width: 85%; align-self: flex-start; }
+.msg.user { align-self: flex-end; }
+.msg small { display: block; font-size: 11px; color: #8ab2af; margin-bottom: 2px; }
+.msg.user small { text-align: right; }
+.msg p {
+  margin: 0;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #1b3d44;
+  white-space: pre-wrap;
+}
+.msg.user p { background: #165e47; }
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid #2f5c65;
+  border-radius: 10px;
+  padding: 11px 22px;
+  background: #1a3b42;
+  color: #f0faf8;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: #157d57; border-color: #157d57; }
+.btn.danger { background: #a82e3d; border-color: #a82e3d; }

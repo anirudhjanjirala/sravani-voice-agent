@@ -1,0 +1,192 @@
+"""Lightweight Telugu Unicode -> readable Roman Tenglish transliterator.
+
+Used purely for displaying & logging live transcripts in Tenglish when
+Gemini's audio transcription outputs Telugu Unicode script.
+Zero external dependencies, <0.1 ms per line.
+"""
+
+from __future__ import annotations
+
+import re
+
+# Independent vowels
+_VOWELS = {
+    "అ": "a", "ఆ": "aa", "ఇ": "i", "ఈ": "ee", "ఉ": "u", "ఊ": "oo",
+    "ఋ": "ru", "ఎ": "e", "ఏ": "e", "ఐ": "ai", "ఒ": "o", "ఓ": "o", "ఔ": "au",
+}
+
+# Vowel matras (dependent signs)
+_MATRAS = {
+    "ా": "aa", "ి": "i", "ీ": "ee", "ు": "u", "ూ": "oo",
+    "ృ": "ru", "ె": "e", "ే": "e", "ై": "ai", "ొ": "o", "ో": "o", "ౌ": "au",
+}
+
+# Consonants (inherent 'a' handled below)
+_CONSONANTS = {
+    "క": "k", "ఖ": "kh", "గ": "g", "ఘ": "gh", "ఙ": "ng",
+    "చ": "ch", "ఛ": "chh", "జ": "j", "ఝ": "jh", "ఞ": "ny",
+    "ట": "t", "ఠ": "th", "డ": "d", "ఢ": "dh", "ణ": "n",
+    "త": "t", "థ": "th", "ద": "d", "ధ": "dh", "న": "n",
+    "ప": "p", "ఫ": "ph", "బ": "b", "భ": "bh", "మ": "m",
+    "య": "y", "ర": "r", "ఱ": "r", "ల": "l", "ళ": "l",
+    "వ": "v", "శ": "sh", "ష": "sh", "స": "s", "హ": "h",
+}
+
+_VIRAMA = "్"
+_ANUSVARA = "ం"
+_VISARGA = "ః"
+_CANDRABINDU = "ఁ"
+
+# Common hospital/telecaller Telugu-script words mapped to natural Tenglish spelling
+_WORD_FIXES = {
+    "yashod": "Yashoda",
+    "yashoda": "Yashoda",
+    "yashodaa": "Yashoda",
+    "haaspital": "hospital",
+    "haaspitals": "Hospitals",
+    "haaspitalllo": "hospital lo",
+    "haaspitallo": "hospital lo",
+    "sikindraabaad": "Secunderabad",
+    "sikindrabaad": "Secunderabad",
+    "sikindaraabaad": "Secunderabad",
+    "haidaraabaad": "Hyderabad",
+    "halo": "Hello",
+    "sraavani": "Sravani",
+    "sraavanini": "Sravanini",
+    "shraavanini": "Sravanini",
+    "shraavani": "Sravani",
+    "sravanini": "Sravanini",
+    "apaayintment": "appointment",
+    "apaayintments": "appointments",
+    "taimings": "timings",
+    "daaktar": "doctor",
+    "daaktars": "doctors",
+    "dipaartment": "department",
+    "kaardiyolajee": "Cardiology",
+    "kaardiyaalajee": "Cardiology",
+    "kaardiyaalajeelo": "Cardiology lo",
+    "jenaral": "General",
+    "medisin": "Medicine",
+    "pideeyaatriks": "Pediatrics",
+    "aarto": "Ortho",
+    "aartopediks": "Orthopaedics",
+    "gainakaalajee": "Gynaecology",
+    "yooraalajee": "Urology",
+    "nyooraalajee": "Neurology",
+    "nephraalajee": "Nephrology",
+    "aankaalajee": "Oncology",
+    "help": "help",
+    "helpu": "help",
+    "lainlo": "line lo",
+    "lain": "line",
+    "nunchi": "nunchi",
+    "fij": "fee",
+    "fiju": "fee",
+    "feeju": "fee",
+    "pheeju": "fee",
+    "phee": "fee",
+    "roopaayalu": "rupees",
+    "speshaalitee": "Speciality",
+    "maltee": "Multi",
+    "speshaalitees": "specialities",
+    "thaanks": "thanks",
+    "theeyank": "thank",
+    "thaank": "thank",
+    "ok": "okay",
+    "oke": "okay",
+    "saree": "sare",
+    "sori": "sorry",
+    "saaree": "sorry",
+    "buk": "book",
+    "buking": "booking",
+    "kyaansil": "cancel",
+    "kanpharm": "confirm",
+    "kanfarm": "confirm",
+    "chek": "check",
+    "marning": "morning",
+    "eevening": "evening",
+    "sande": "Sunday",
+    "mande": "Monday",
+    "saatarde": "Saturday",
+    "aap": "OP",
+    "op": "OP",
+    "opee": "OP",
+    "van": "one",
+    "too": "two",
+    "kaal": "call",
+    "tek": "take",
+    "ker": "care",
+    "pleej": "please",
+    "plij": "please",
+    "desk": "desk",
+    "desku": "desk",
+    "nambar": "number",
+    "nambaru": "number",
+    "adras": "address",
+    "taim": "time",
+    "taimu": "time",
+    "det": "date",
+    "detu": "date",
+}
+
+_TELUGU_CHAR_RE = re.compile(r"[\u0C00-\u0C7F]")
+_WORD_RE = re.compile(r"[A-Za-z]+")
+
+
+def telugu_to_tenglish(text: str) -> str:
+    """Convert any Telugu Unicode characters in `text` to readable Roman Tenglish."""
+    if not text or not _TELUGU_CHAR_RE.search(text):
+        return text
+
+    out: list[str] = []
+    n = len(text)
+    i = 0
+    while i < n:
+        ch = text[i]
+        if ch in _VOWELS:
+            out.append(_VOWELS[ch])
+            i += 1
+        elif ch in _CONSONANTS:
+            cons = _CONSONANTS[ch]
+            nxt = text[i + 1] if i + 1 < n else ""
+            if nxt == _VIRAMA:
+                out.append(cons)
+                i += 2
+            elif nxt in _MATRAS:
+                out.append(cons + _MATRAS[nxt])
+                i += 2
+            else:
+                # Drop trailing schwa at end of word for more natural Tenglish
+                if nxt == "" or not _TELUGU_CHAR_RE.match(nxt) or nxt in (_ANUSVARA, _VISARGA, _CANDRABINDU):
+                    out.append(cons + "a" if nxt in (_ANUSVARA, _VISARGA, _CANDRABINDU) else cons)
+                else:
+                    out.append(cons + "a")
+                i += 1
+        elif ch == _ANUSVARA or ch == _CANDRABINDU:
+            nxt = text[i + 1] if i + 1 < n else ""
+            out.append("m" if nxt in ("ప", "ఫ", "బ", "భ", "మ") else "n")
+            i += 1
+        elif ch == _VISARGA:
+            out.append("h")
+            i += 1
+        elif ch in _MATRAS:
+            out.append(_MATRAS[ch])
+            i += 1
+        elif ch == _VIRAMA or ch in ("\u200c", "\u200d"):
+            i += 1
+        else:
+            out.append(ch)
+            i += 1
+
+    roman = "".join(out)
+
+    # Apply natural spelling fixes for common English loanwords
+    def _fix_word(m: re.Match) -> str:
+        w = m.group(0)
+        return _WORD_FIXES.get(w.lower(), w)
+
+    roman = _WORD_RE.sub(_fix_word, roman)
+    # Collapse awkward double 'aa' at word end
+    roman = re.sub(r"\baa\b", "aa", roman)
+    roman = re.sub(r"\s+", " ", roman).strip()
+    return roman

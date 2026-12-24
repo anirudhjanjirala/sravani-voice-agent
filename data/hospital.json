@@ -1,0 +1,3495 @@
+{
+  "1_hospital_information": {
+    "name": "Yashoda Hospitals",
+    "branch": "Secunderabad",
+    "address": "Alexander Rd, Kummari Guda, Shivaji Nagar, Secunderabad, Telangana 500003, India",
+    "medical_enquiries": "08065906165",
+    "appointments": "04067232348",
+    "email": "query@yashodamail.com",
+    "beds_reported": 1026,
+    "doctors_reported": 230,
+    "nurses_reported": 828,
+    "timezone": "Asia/Kolkata",
+    "source": "https://www.yashodahospitals.com/locations/secunderabad/",
+    "checked_date": "2026-12-24",
+    "coverage_note": "Partial roster; unverified entries and missing fees require hospital confirmation."
+  },
+  "2_departments": [
+    {
+      "name": "Anaesthesiology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Andrology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Arthroscopy & Sports Medicine",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Bariatric Surgery",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Cardiology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Cardiothoracic Surgery",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Child Development Center",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Critical Care",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Dental Surgery",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Dermatology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Diabetology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "ENT",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Electrophysiology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Emergency Medicine",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Endocrinology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Fetal Medicine",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Gastroenterology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "General Medicine",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "General Surgery",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Gynaecology & Obstetrics",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Heart & Lung Transplant",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Hepatology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Infectious Diseases",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Interventional Cardiology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Interventional Radiology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Kidney Transplant",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Liver Transplant",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Lung Transplant",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Medical Oncology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Neonatology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Nephrology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Neurology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Neurosurgery",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Nuclear Medicine",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Ophthalmology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Orthopaedics",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Paediatric Surgery",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Paediatrics & Neonatology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Pain Management",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Pancreas Transplant",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Physiotherapy",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Plastic Surgery",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Psychiatry",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Psychology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Pulmonology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Radiation Oncology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Rheumatology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Spine Surgery",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Surgical Gastroenterology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Surgical Oncology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Thoracic Surgery",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Urology",
+      "branch_confirmation_required": true
+    },
+    {
+      "name": "Vascular Surgery",
+      "branch_confirmation_required": true
+    }
+  ],
+  "3_doctors": [
+    {
+      "name": "Dr. Anoop Agrawal",
+      "department": "Cardiology",
+      "specialization": "Interventional cardiology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Sashi K Srivastav",
+      "department": "Cardiology",
+      "specialization": "Interventional cardiology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Chandra Mouli S Mantravadi",
+      "department": "Cardiology",
+      "specialization": "Electrophysiology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Kale Satya Sridhar",
+      "department": "Cardiothoracic Surgery",
+      "specialization": "Heart surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Balasubramoniam K R",
+      "department": "Thoracic Surgery",
+      "specialization": "Robotic thoracic surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Shivaram Rao K",
+      "department": "Neurology",
+      "specialization": "Headache",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Kandraju Sai Satish",
+      "department": "Neurology",
+      "specialization": "Epilepsy",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. K S Kiran",
+      "department": "Neurosurgery",
+      "specialization": "Neurosurgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Kancherla Krishna Tej Reddy",
+      "department": "Neurosurgery",
+      "specialization": "Neurosurgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Vamsi Krishna Varma Penumatsa",
+      "department": "Spine Surgery",
+      "specialization": "Spine surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Praveen Kumar Rao",
+      "department": "Orthopaedics",
+      "specialization": "Joint replacement",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Pawan Kumar Sadhvani",
+      "department": "Orthopaedics",
+      "specialization": "Foot and ankle surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. M. Harry Fernandez",
+      "department": "Orthopaedics",
+      "specialization": "Joint replacement",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. B. Ravi Shankar",
+      "department": "Gastroenterology",
+      "specialization": "Gastroenterology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. G. R. Srinivas Rao",
+      "department": "Gastroenterology",
+      "specialization": "Gastroenterology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Viswanath Reddy D",
+      "department": "Gastroenterology",
+      "specialization": "Gastroenterology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Vinod Reddy Raman",
+      "department": "Gastroenterology",
+      "specialization": "Gastroenterology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Krishna Chowdary Amirineni",
+      "department": "Surgical Gastroenterology",
+      "specialization": "Robotic GI surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Balbir Singh",
+      "department": "Liver Transplant",
+      "specialization": "HPB surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Suri Babu",
+      "department": "Urology",
+      "specialization": "Renal transplant",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Nand Kumar Madhekar",
+      "department": "Urology",
+      "specialization": "Renal transplant",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Deepak Ranjan",
+      "department": "Urology",
+      "specialization": "Renal transplant",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Bharat A. Vaswani",
+      "department": "Medical Oncology",
+      "specialization": "Haematology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Macha Kiran Kumar",
+      "department": "Medical Oncology",
+      "specialization": "Haemato-oncology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Nived Rao Balmoori",
+      "department": "Surgical Oncology",
+      "specialization": "Cancer surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Hemanth Vudayaraju",
+      "department": "Surgical Oncology",
+      "specialization": "Cancer surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Gonuguntla Hari Kishan",
+      "department": "Pulmonology",
+      "specialization": "Interventional pulmonology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Y. Soma Sai Kiran",
+      "department": "Pulmonology",
+      "specialization": "Interventional pulmonology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Sai Reddy",
+      "department": "Pulmonology",
+      "specialization": "Pulmonology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Vamshinandan Rao G",
+      "department": "General Medicine",
+      "specialization": "Internal medicine",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": 1200,
+      "fee_source": "https://www.yashodahospitals.com/online-doctor-consultation/general-medicine/dr-vamshinandan-rao-g/",
+      "branch_verification": "official online profile",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Ishan Bajpai",
+      "department": "General Medicine",
+      "specialization": "General physician",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. M. Sheetal Kumar",
+      "department": "General Medicine",
+      "specialization": "Diabetology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": 1200,
+      "fee_source": "https://www.yashodahospitals.com/online-doctor-consultation/general-medicine/dr-sheetal-kumar/",
+      "branch_verification": "official online profile",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Sri Karan Uddesh Tanugula",
+      "department": "General Medicine",
+      "specialization": "General physician",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": 1200,
+      "fee_source": "https://www.yashodahospitals.com/online-doctor-consultation/general-medicine/dr-sri-karan-uddesh-tanugula/",
+      "branch_verification": "official online profile",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Neeta",
+      "department": "General Medicine",
+      "specialization": "General physician",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. J. M. Gurunath",
+      "department": "General Medicine",
+      "specialization": "General physician",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": 1200,
+      "fee_source": "https://www.yashodahospitals.com/online-doctor-consultation/general-medicine/dr-j-m-gurunath/",
+      "branch_verification": "official online profile",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. B. Vijay Kumar",
+      "department": "General Medicine",
+      "specialization": "General physician",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": 2000,
+      "fee_source": "https://www.yashodahospitals.com/online-doctor-consultation/general-medicine/dr-b-vijay-kumar/",
+      "branch_verification": "official online profile",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Vighnesh Y",
+      "department": "General Medicine",
+      "specialization": "General physician",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": 1200,
+      "fee_source": "https://www.yashodahospitals.com/online-doctor-consultation/general-medicine/dr-vighnesh-y/",
+      "branch_verification": "official online profile",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Kamalesh A",
+      "department": "General Medicine",
+      "specialization": "General physician",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. T. Gopi Krishna",
+      "department": "General Medicine",
+      "specialization": "General physician",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Sirikonda Aishwarya",
+      "department": "General Medicine",
+      "specialization": "General physician",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Bagyalakshmi A.D.S",
+      "department": "Gynaecology & Obstetrics",
+      "specialization": "Gynaecology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": 1200,
+      "fee_source": "https://www.yashodahospitals.com/online-doctor-consultation/product/dr-bhagya-lakshmi-s/",
+      "branch_verification": "official online profile",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. G. Nikila Reddy",
+      "department": "Gynaecology & Obstetrics",
+      "specialization": "Obstetrics",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. P. Usha Rani",
+      "department": "Gynaecology & Obstetrics",
+      "specialization": "Gynaecology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Jamuna Devi Gudidevuni",
+      "department": "Gynaecology & Obstetrics",
+      "specialization": "Gynaecology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Vijaya Jyoti Tallapaka",
+      "department": "Gynaecology & Obstetrics",
+      "specialization": "Obstetrics",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Madhavi Reddy Vennapusa",
+      "department": "Gynaecology & Obstetrics",
+      "specialization": "Gynaecology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Srujana S.",
+      "department": "Gynaecology & Obstetrics",
+      "specialization": "Obstetrics",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Anuradha Emani",
+      "department": "Fetal Medicine",
+      "specialization": "Fetal medicine",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. D. Ramesh",
+      "department": "Paediatrics & Neonatology",
+      "specialization": "Paediatrics",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. G. Santhi Vardhani",
+      "department": "General Surgery",
+      "specialization": "Laparoscopic surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. G. Laxmana Sastry",
+      "department": "General Surgery",
+      "specialization": "Laparoscopic surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": 1200,
+      "fee_source": "https://www.yashodahospitals.com/online-doctor-consultation/general-surgery/dr-laxman-sastry/",
+      "branch_verification": "official online profile",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Prabakar D",
+      "department": "Vascular Surgery",
+      "specialization": "Endovascular surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Srinivas S Jammula",
+      "department": "Plastic Surgery",
+      "specialization": "Cosmetic surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Murali Mohan Reddy",
+      "department": "Plastic Surgery",
+      "specialization": "Reconstructive surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Pavithra Vani Patalay",
+      "department": "Dermatology",
+      "specialization": "Dermatology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Sujeeth Modaboyina",
+      "department": "Ophthalmology",
+      "specialization": "Cataract surgery",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Shanti Mohan K",
+      "department": "Psychiatry",
+      "specialization": "Psychiatry",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Pragya Rashmi",
+      "department": "Psychology",
+      "specialization": "Psychology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Tara Eapen",
+      "department": "Psychology",
+      "specialization": "Clinical psychology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Monalisa Sahu",
+      "department": "Infectious Diseases",
+      "specialization": "Infectious diseases",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Manisha Joshi",
+      "department": "Interventional Radiology",
+      "specialization": "Neuroradiology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Vankadari Kousik",
+      "department": "Nuclear Medicine",
+      "specialization": "Nuclear medicine",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Durgesh J Satalkar",
+      "department": "Anaesthesiology",
+      "specialization": "Critical care",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. Monica Soni",
+      "department": "Critical Care",
+      "specialization": "Intensive care",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Peteru Sai Krishna",
+      "department": "Physiotherapy",
+      "specialization": "Physiotherapy",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Anupauday Routray",
+      "department": "Physiotherapy",
+      "specialization": "Sports physiotherapy",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": null,
+      "fee_source": null,
+      "branch_verification": "previous conversation roster; requires verification",
+      "opd_schedule": null
+    },
+    {
+      "name": "Dr. G. Sudhish",
+      "department": "Rheumatology",
+      "specialization": "Clinical immunology",
+      "branch": "Secunderabad",
+      "currency": "INR",
+      "in_person_consultation_fee": null,
+      "online_consultation_fee": 1200,
+      "fee_source": "https://www.yashodahospitals.com/online-doctor-consultation/rheumatology/dr-g-sudhish/",
+      "branch_verification": "official online profile",
+      "opd_schedule": null
+    }
+  ],
+  "4_operational_timings": {
+    "emergency": "24/7",
+    "individual_opd": "Confirm with appointment desk",
+    "sunday_opd": "Selected doctors; confirm",
+    "pharmacy_hours": null,
+    "visiting_hours": null,
+    "government_emergency_numbers": [
+      "108",
+      "112"
+    ],
+    "hospital_ambulance_number": "105910",
+    "hospital_ambulance_number_reverification_required": true
+  },
+  "5_services_and_facilities": [
+    {
+      "name": "Emergency and trauma",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "MRI",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "CT",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "X-ray",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Ultrasound",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Laboratory tests",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Cardiac care",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "ICU",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Chemotherapy",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Radiation therapy",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Cancer surgery",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Organ transplant",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Robotic surgery",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Laparoscopic surgery",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Pharmacy",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Physiotherapy",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Health screening",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Maternity care",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "International patient coordination",
+      "fee_inr": null,
+      "branch_availability_confirmation_required": true,
+      "price_status": "unverified_contact_billing",
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Men’s Premium Health Check-Up",
+      "category": "Health checkup package",
+      "fee_inr": 98000,
+      "original_fee_inr": null,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Women’s Premium Health Check-Up",
+      "category": "Health checkup package",
+      "fee_inr": 98000,
+      "original_fee_inr": null,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Platinum Full Body Men",
+      "category": "Health checkup package",
+      "fee_inr": 20000,
+      "original_fee_inr": null,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Platinum Full Body Women",
+      "category": "Health checkup package",
+      "fee_inr": 20000,
+      "original_fee_inr": null,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Life Check-up Female",
+      "category": "Health checkup package",
+      "fee_inr": 12330,
+      "original_fee_inr": 14500,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Life Check-up Male",
+      "category": "Health checkup package",
+      "fee_inr": 12330,
+      "original_fee_inr": 14500,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Comprehensive Heart Check-Up",
+      "category": "Health checkup package",
+      "fee_inr": 9999,
+      "original_fee_inr": 22039,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "CT Angiogram package",
+      "category": "Health checkup package",
+      "fee_inr": 7999,
+      "original_fee_inr": 15999,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Senior Citizen Women",
+      "category": "Health checkup package",
+      "fee_inr": 7000,
+      "original_fee_inr": null,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Senior Citizen Men",
+      "category": "Health checkup package",
+      "fee_inr": 7000,
+      "original_fee_inr": null,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Master Health Check-up Female",
+      "category": "Health checkup package",
+      "fee_inr": 6260,
+      "original_fee_inr": 6950,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Master Health Check-up Male",
+      "category": "Health checkup package",
+      "fee_inr": 6260,
+      "original_fee_inr": 6950,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Basic Health Check-up Male",
+      "category": "Health checkup package",
+      "fee_inr": 3000,
+      "original_fee_inr": null,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Basic Health Check-up Female",
+      "category": "Health checkup package",
+      "fee_inr": 3000,
+      "original_fee_inr": null,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Cancer Screening Men",
+      "category": "Health checkup package",
+      "fee_inr": 2000,
+      "original_fee_inr": null,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Cancer Screening Women",
+      "category": "Health checkup package",
+      "fee_inr": 2000,
+      "original_fee_inr": null,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Knee Health Screening",
+      "category": "Health checkup package",
+      "fee_inr": 2000,
+      "original_fee_inr": null,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Kidney Screening",
+      "category": "Health checkup package",
+      "fee_inr": 1999,
+      "original_fee_inr": 3970,
+      "price_status": "published_branch_package_price",
+      "source_url": "https://www.yashodahospitals.com/packages/secunderabad/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "CBC",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 250,
+        "max": 450
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "ESR",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 110,
+        "max": 220
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Blood group",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 110,
+        "max": 260
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "D-dimer",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1300,
+        "max": 1800
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Coagulation profile",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 770,
+        "max": 1120
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "ACT",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 390,
+        "max": 580
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "AEC",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 170,
+        "max": 250
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "aPTT",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 480,
+        "max": 700
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Bleeding time",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 80,
+        "max": 120
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Erythropoietin",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2150,
+        "max": 3120
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "PPBS",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 80,
+        "max": 150
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "RBS",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 80,
+        "max": 150
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Uric acid",
+      "category": "Blood tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 200,
+        "max": 320
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Cortisol",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 520,
+        "max": 800
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "DHEAS",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1030,
+        "max": 1500
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "DHT",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 3440,
+        "max": 5000
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Estradiol",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 550,
+        "max": 800
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "FSH",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 470,
+        "max": 700
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Free thyroid profile",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1080,
+        "max": 1650
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "FT4",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 440,
+        "max": 750
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Growth hormone",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 860,
+        "max": 1250
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Hormone profile",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 610,
+        "max": 880
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "IGF-1",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 3440,
+        "max": 5000
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "LH",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 470,
+        "max": 700
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "PCOD panel",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 3020,
+        "max": 4380
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Progesterone",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 550,
+        "max": 800
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Prolactin",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 550,
+        "max": 800
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "PTH",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1030,
+        "max": 1500
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "SHBG",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1290,
+        "max": 1880
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Testosterone",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 580,
+        "max": 950
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Thyroid profile",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 370,
+        "max": 800
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "TRAb",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 3020,
+        "max": 4380
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "TSH",
+      "category": "Hormones",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 290,
+        "max": 420
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "ACE",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1550,
+        "max": 2250
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Ammonia",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 770,
+        "max": 1120
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Amylase",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 420,
+        "max": 650
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "ApoB",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 860,
+        "max": 1250
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Bile acid",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1290,
+        "max": 1880
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Bilirubin",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 180,
+        "max": 300
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Ceruloplasmin",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 860,
+        "max": 1250
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Cholesterol",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 190,
+        "max": 350
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "CMP",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 660,
+        "max": 1100
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "CPK",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 390,
+        "max": 560
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "CPK-MB",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 610,
+        "max": 880
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Creatinine",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 190,
+        "max": 320
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Cystatin C",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1290,
+        "max": 1880
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "eGFR",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 320,
+        "max": 550
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Electrolytes",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 410,
+        "max": 650
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "GGT",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 270,
+        "max": 420
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Homocysteine",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1290,
+        "max": 1880
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "KFT",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 650,
+        "max": 1150
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "LDH",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 300,
+        "max": 440
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Lipase",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 590,
+        "max": 850
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Lipid profile",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 530,
+        "max": 950
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Lipoprotein(a)",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1030,
+        "max": 1500
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Potassium",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 170,
+        "max": 280
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "NT-proBNP",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2410,
+        "max": 3500
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Total protein",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 130,
+        "max": 240
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "AST",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 170,
+        "max": 320
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "ALT",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 160,
+        "max": 300
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Sodium",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 170,
+        "max": 280
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Triglycerides",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 220,
+        "max": 350
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Troponin",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 690,
+        "max": 1000
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Urea",
+      "category": "Biochemistry",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 150,
+        "max": 260
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Urine ACR",
+      "category": "Urine tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 520,
+        "max": 750
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Urine cytology",
+      "category": "Urine tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 610,
+        "max": 880
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Urine microalbumin",
+      "category": "Urine tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 390,
+        "max": 560
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Urine osmolality",
+      "category": "Urine tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 610,
+        "max": 880
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Urine routine",
+      "category": "Urine tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 110,
+        "max": 360
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Urine culture",
+      "category": "Urine tests",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 430,
+        "max": 620
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "4D pregnancy scan",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2500,
+        "max": 4240
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Abdominal ultrasound",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1000,
+        "max": 1540
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Barium swallow",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1950,
+        "max": 2890
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "BPP scan",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1170,
+        "max": 1740
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Carotid Doppler",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2100,
+        "max": 2910
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Chest X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 250,
+        "max": 460
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Dating scan",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1100,
+        "max": 1640
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Follicular study",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1140,
+        "max": 2410
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Foot X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 325,
+        "max": 530
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Growth scan",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1150,
+        "max": 1690
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Hand X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 325,
+        "max": 530
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "IVP",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2340,
+        "max": 3470
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Knee X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 350,
+        "max": 610
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "KUB X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 325,
+        "max": 590
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Leg X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 330,
+        "max": 550
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Lumbar spine X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 350,
+        "max": 670
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Mammogram",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2000,
+        "max": 4120
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "MCU",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1950,
+        "max": 2890
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Dental OPG",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 450,
+        "max": 670
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Pelvic ultrasound",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1000,
+        "max": 1430
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Penile Doppler",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2500,
+        "max": 3650
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Sinus X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 340,
+        "max": 500
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Renal Doppler",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2100,
+        "max": 2910
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "RGU MCU",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2340,
+        "max": 3470
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "RGU",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1170,
+        "max": 1740
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Shoulder X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 325,
+        "max": 510
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Sinogram",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2340,
+        "max": 3470
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Skull X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 325,
+        "max": 530
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Spine X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 400,
+        "max": 700
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "SSG",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 6000,
+        "max": 12000
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "TCD",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1950,
+        "max": 2890
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "TRUS",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1400,
+        "max": 2090
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "TVS",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1200,
+        "max": 1740
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Venous Doppler",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2200,
+        "max": 3510
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "X-ray",
+      "category": "X-ray and ultrasound",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 250,
+        "max": 510
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Dental CBCT",
+      "category": "CT",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2200,
+        "max": 4040
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "CECT abdomen",
+      "category": "CT",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 5500,
+        "max": 14000
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "CECT neck",
+      "category": "CT",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 3500,
+        "max": 5040
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "CT sinus",
+      "category": "CT",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2000,
+        "max": 3230
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "CT brain",
+      "category": "CT",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1500,
+        "max": 3650
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "NCCT KUB",
+      "category": "CT",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2500,
+        "max": 3910
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "DOTA PET-CT",
+      "category": "Nuclear medicine",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 26000,
+        "max": 37720
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "DTPA renal scan",
+      "category": "Nuclear medicine",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 5460,
+        "max": 8100
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "HIDA",
+      "category": "Nuclear medicine",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 5460,
+        "max": 8100
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Stress thallium",
+      "category": "Nuclear medicine",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 8610,
+        "max": 12500
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Thyroid uptake scan",
+      "category": "Nuclear medicine",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2730,
+        "max": 4050
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "ABG",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 610,
+        "max": 880
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "ABI",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 860,
+        "max": 1250
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Anorectal manometry",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 4000,
+        "max": 6150
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Beta-2 transferrin",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 4310,
+        "max": 6250
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "CPET",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2800,
+        "max": 4310
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Drug screening",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1290,
+        "max": 1880
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Endoscopic ultrasound",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 9600,
+        "max": 14760
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "FeNO",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2400,
+        "max": 3690
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Visual field test",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 640,
+        "max": 990
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Heavy metal panel",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 5170,
+        "max": 7500
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Hydrogen breath test",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 3440,
+        "max": 5000
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Laryngoscopy",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1200,
+        "max": 1850
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Lithium",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 770,
+        "max": 1120
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Lung function test",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 640,
+        "max": 990
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Nerve conduction",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2580,
+        "max": 3750
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "OAE",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 800,
+        "max": 1230
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "OCT",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1200,
+        "max": 1850
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Pentacam",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 640,
+        "max": 990
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Proctoscopy",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1200,
+        "max": 1850
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "ROP screening",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1290,
+        "max": 1880
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Tacrolimus",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2150,
+        "max": 3120
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Tympanometry",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 410,
+        "max": 610
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Upper GI endoscopy",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 1500,
+        "max": 3850
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Urodynamic study",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 4000,
+        "max": 6150
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "Uroflowmetry",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 800,
+        "max": 1230
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "VEMP",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2400,
+        "max": 3690
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "VEP",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2400,
+        "max": 3690
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "VNG",
+      "category": "Other diagnostics",
+      "fee_inr": null,
+      "estimated_fee_range_inr": {
+        "min": 2000,
+        "max": 3070
+      },
+      "price_status": "published_Hyderabad_group_estimate_not_branch_tariff",
+      "source_url": "https://www.yashodahospitals.com/diagnostic-cost/",
+      "checked_date": "2026-12-24",
+      "confirmation_required": true
+    },
+    {
+      "name": "General ward",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Shared room",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Private room",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Deluxe room",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Ambulance",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Dialysis",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Normal delivery",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Caesarean delivery",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Ventilator",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "ECMO",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Angioplasty",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Bypass surgery",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Knee replacement",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Liver transplant",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Kidney transplant",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Heart transplant",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Lung transplant",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Blood bank",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    },
+    {
+      "name": "Admission charges",
+      "fee_inr": null,
+      "price_status": "unverified_contact_billing",
+      "branch_availability_confirmation_required": true,
+      "billing_contact": "08065906165"
+    }
+  ],
+  "6_patient_enquiry_routing": {
+    "purpose": "Administrative routing only; not diagnosis. Emergency symptoms require immediate emergency assistance.",
+    "routes": [
+      {
+        "enquiry": "Fever or general weakness",
+        "department": "General Medicine",
+        "urgent": false
+      },
+      {
+        "enquiry": "Diabetes or thyroid",
+        "department": "Endocrinology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Routine heart check",
+        "department": "Cardiology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Recurring headache",
+        "department": "Neurology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Joint pain",
+        "department": "Orthopaedics",
+        "urgent": false
+      },
+      {
+        "enquiry": "Back pain",
+        "department": "Spine Surgery",
+        "urgent": false
+      },
+      {
+        "enquiry": "Digestive issues",
+        "department": "Gastroenterology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Liver issues",
+        "department": "Hepatology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Kidney function",
+        "department": "Nephrology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Kidney stones",
+        "department": "Urology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Persistent cough",
+        "department": "Pulmonology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Pregnancy check",
+        "department": "Gynaecology & Obstetrics",
+        "urgent": false
+      },
+      {
+        "enquiry": "Child health",
+        "department": "Paediatrics & Neonatology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Skin or hair",
+        "department": "Dermatology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Ear nose throat",
+        "department": "ENT",
+        "urgent": false
+      },
+      {
+        "enquiry": "Eye issues",
+        "department": "Ophthalmology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Dental issues",
+        "department": "Dental Surgery",
+        "urgent": false
+      },
+      {
+        "enquiry": "Cancer enquiry",
+        "department": "Medical Oncology",
+        "urgent": false
+      },
+      {
+        "enquiry": "Mental health",
+        "department": "Psychiatry",
+        "urgent": false
+      },
+      {
+        "enquiry": "Severe chest pain",
+        "department": "Emergency Medicine",
+        "urgent": true
+      },
+      {
+        "enquiry": "Sudden speech difficulty or weakness",
+        "department": "Emergency Medicine",
+        "urgent": true
+      },
+      {
+        "enquiry": "Severe breathing difficulty",
+        "department": "Emergency Medicine",
+        "urgent": true
+      },
+      {
+        "enquiry": "Unconsciousness or severe bleeding",
+        "department": "Emergency Medicine",
+        "urgent": true
+      },
+      {
+        "enquiry": "Serious accident or poisoning",
+        "department": "Emergency Medicine",
+        "urgent": true
+      }
+    ]
+  }
+}

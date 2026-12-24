@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs and local generated data
+logs/*.json
+logs/*.jsonl
+logs/*.log
+logs/*.txt
+logs/*.mp3
+logs/*.wav
+tests/eval_report*.md
+tests/eval_results*.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

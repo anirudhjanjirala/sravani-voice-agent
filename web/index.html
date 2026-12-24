@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sravani · Tenglish Voice Agent</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23157d57'/><text x='16' y='21' font-size='16' text-anchor='middle' fill='white'>S</text></svg>" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <h1 id="title">Sravani · Yashoda Hospitals, Secunderabad</h1>
+        <p class="sub">Natural Tenglish · Gemini Live Speech-to-Speech</p>
+      </div>
+      <span id="status" class="badge idle">Ready</span>
+    </header>
+
+    <section class="toolbar">
+      <label for="voiceSelect">Voice</label>
+      <select id="voiceSelect"></select>
+      <span id="latency" class="pill">Response: — ms</span>
+    </section>
+
+    <section id="banner" class="banner" hidden></section>
+
+    <section id="transcript" class="transcript" aria-live="polite"></section>
+
+    <section class="controls">
+      <button id="startBtn" class="btn primary">Start</button>
+      <button id="muteBtn" class="btn" disabled>Mute</button>
+      <button id="endBtn" class="btn danger" disabled>End Call</button>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
