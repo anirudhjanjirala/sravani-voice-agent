@@ -84,11 +84,11 @@ voice-agent/
    ```
 
 5. **Open the app**
-   Go to **http://127.0.0.1:8000**, allow microphone access, and click **Start**. Use headphones to reduce speaker echo.
+   Go to **http://127.0.0.1:8000**, click **Answer** and allow microphone access. For the reception flow, decline and choose **Call hospital**. Both are browser simulations. Audio streams to Gemini and is recorded locally. Use fictional patient details. Use headphones to reduce speaker echo.
 
 ## Running Tests
 ```powershell
-python tests/test_integration.py
+python tests/test_integration.py  # add --live for provider test
 python tests/test_regression_and_100.py
 python tests/test_appointment_desk_audit.py
 python tests/test_adversarial_stress.py

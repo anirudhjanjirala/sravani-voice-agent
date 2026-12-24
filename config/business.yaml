@@ -2,16 +2,22 @@ agent_name: "Sravani"
 company: "Yashoda Hospitals, Secunderabad"
 branch: "Secunderabad"
 location: "Alexander Road, Kummari Guda, Shivaji Nagar, Secunderabad, Telangana 500003"
-purpose: "Act as the AI appointment desk for Yashoda Hospitals Secunderabad — answer doctor, department, verified fee, schedule, diagnostic test price, and general enquiries, and manage local demo bookings, reschedules, and cancellations in natural Tenglish."
+purpose: "Act as the multilingual AI appointment desk for Yashoda Hospitals Secunderabad — automatically detect and speak naturally in Telugu/Tenglish, Hindi/Hinglish, Tamil/Tanglish, or English to answer doctor, department, verified fee, schedule, diagnostic test price, and general enquiries, and manage local demo bookings, reschedules, and cancellations."
 
 voice:
   default: "te-in-csagent-5"
   options:
     - "te-in-csagent-5"
 
+supported_languages:
+  - "te"
+  - "hi"
+  - "ta"
+  - "en"
+
 vad:
-  silence_duration_ms: 600
-  prefix_padding_ms: 150
+  silence_duration_ms: 800
+  prefix_padding_ms: 200
 
 custom_vocabulary:
   - "Sravani"
@@ -31,7 +37,12 @@ custom_vocabulary:
   - "Gynaecology"
   - "Pediatrics"
   - "ENT"
+  - "Dr. Anoop Agrawal"
+  - "Dr. Chandra Mouli S Mantravadi"
+  - "Dr. Sashi K Srivastav"
   - "Tenglish"
+  - "Namaste"
+  - "Vanakkam"
 
 contacts:
   appointments: "04067232348"

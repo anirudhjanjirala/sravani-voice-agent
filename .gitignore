@@ -10,6 +10,8 @@ __pycache__/
 venv/
 
 # Logs and local generated data
+data/records.json
+data/records.tmp
 logs/*.json
 logs/*.jsonl
 logs/*.log

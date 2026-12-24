@@ -17,6 +17,7 @@ import json
 import os
 import re
 import time
+import uuid
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -26,7 +27,7 @@ from fastapi.staticfiles import StaticFiles
 from google.genai import types
 
 from server.audio_health import AudioHealthMonitor
-from server.call_state import CallState, is_short_acknowledgement
+from server.call_state import CallState, detect_language, is_short_acknowledgement, is_wait_request
 from server.doctor_search import load_doctors
 from server.gemini_session import DEFAULT_MODEL, build_live_config, create_genai_client
 from server.prompt_loader import load_business_config
@@ -83,6 +84,7 @@ async def get_config():
         "voices": voice_cfg.get("options", ["te-in-csagent-5"]),
         "model": os.getenv("GEMINI_MODEL", DEFAULT_MODEL),
         "default_direction": "inbound",
+        "supported_languages": biz.get("supported_languages", ["te", "hi", "ta", "en"]),
         "vad_silence_ms": biz.get("vad", {}).get("silence_duration_ms", 600),
     }
 
@@ -103,7 +105,7 @@ async def ws_endpoint(ws: WebSocket):
     model = os.getenv("GEMINI_MODEL", DEFAULT_MODEL).strip()
     biz = load_business_config()
 
-    call_id = time.strftime("%Y%m%d-%H%M%S")
+    call_id = time.strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:10]
     state = CallState(call_direction=direction, call_status="CONNECTING")
     recorder = CallRecorder(call_id=call_id, logs_dir=LOGS_DIR)
     health = AudioHealthMonitor(expected_sr=24000)
@@ -180,9 +182,9 @@ async def ws_endpoint(ws: WebSocket):
                 if not greeted:
                     greeted = True
                     greeting_prompt = (
-                        "Inbound call just connected. Greet naturally in one short sentence without asking permission to speak: 'Hello, Yashoda Hospitals Secunderabad. Cheppandi, em help kaavaali?'"
+                        "Inbound call just connected. Greet naturally in one short sentence without asking permission to speak: 'Hello, Yashoda Hospitals Secunderabad. Sravani maatlaadutunnaanu, cheppandi?'"
                         if direction == "inbound"
-                        else "Outbound call just connected. State your name, Yashoda Hospitals Secunderabad, purpose, and check availability politely in one short sentence."
+                        else "Outbound call just connected. Say warmly: 'Hello, Yashoda Hospitals Secunderabad nunchi Sravani maatlaadutunnaanu. Appointment gurinchi ippudu maatlaadochaa?' Do not assume an existing booking."
                     )
                     await session.send_realtime_input(text=greeting_prompt)
 
@@ -224,9 +226,9 @@ async def ws_endpoint(ws: WebSocket):
                                         {
                                             "role": "tool",
                                             "name": fc.name,
-                                            "args": args,
+                                            "argument_fields": sorted(args),
                                             "tool_ms": tool_ms,
-                                            "result": result,
+                                            "status": result.get("status"),
                                         }
                                     )
                                     await safe_send_json(
@@ -261,7 +263,13 @@ async def ws_endpoint(ws: WebSocket):
                                 raw = _mask_phones(sc.input_transcription.text.strip())
                                 if raw:
                                     ten = telugu_to_tenglish(raw)
-                                    state.observe_user_utterance(ten)
+                                    prev_lang = state.active_language
+                                    if getattr(sc.input_transcription, "finished", False):
+                                        state.observe_user_utterance((current_turn["text"] + " " + ten).strip() if current_turn["role"] == "user" else ten)
+                                    else:
+                                        state.active_language = detect_language(raw, current=state.active_language)
+                                        if is_wait_request(ten):
+                                            state.silence_state = "WAITING_CALLER"
                                     _append_log("user", raw, ten)
                                     if not is_short_acknowledgement(ten):
                                         user_last_speech_at = time.perf_counter()
@@ -270,12 +278,17 @@ async def ws_endpoint(ws: WebSocket):
                                         {
                                             "type": "user_transcript",
                                             "text": ten,
+                                            "language": state.active_language,
                                             "wait_requested": state.silence_state == "WAITING_CALLER",
                                             "termination_requested": state.termination_requested,
                                         }
                                     )
+                                    if state.active_language != prev_lang:
+                                        await safe_send_json(
+                                            {"type": "language", "code": state.active_language}
+                                        )
                                     # Backend safety net: if caller asked to cut call, terminate after short farewell
-                                    if state.termination_requested and not end_after_turn:
+                                    if state.termination_requested and not end_after_turn and getattr(sc.input_transcription, "finished", False):
                                         end_after_turn = True
 
                             if sc.output_transcription and sc.output_transcription.text:
@@ -303,7 +316,7 @@ async def ws_endpoint(ws: WebSocket):
                                         await session.send_realtime_input(
                                             text=(
                                                 "Your previous audio output glitched. Stop and respond briefly "
-                                                "in calm, clear Tenglish to the caller's last request without "
+                                                "and clearly in the caller's current language to their last request without "
                                                 "repeating any completed booking action."
                                             )
                                         )

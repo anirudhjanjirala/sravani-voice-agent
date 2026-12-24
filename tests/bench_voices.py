@@ -104,7 +104,7 @@ async def main() -> int:
         print("ERROR: GEMINI_API_KEY missing")
         return 1
     biz = load_business_config()
-    voices = biz.get("voice", {}).get("options", ["te-in-techagent-7"])
+    voices = biz.get("voice", {}).get("options", ["te-in-csagent-5"])
     client = create_genai_client(api_key)
 
     print(f"Benchmarking {len(voices)} voices on {DEFAULT_MODEL}...\n")

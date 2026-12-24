@@ -115,3 +115,18 @@ select {
 .btn:disabled { opacity: 0.45; cursor: default; }
 .btn.primary { background: #157d57; border-color: #157d57; }
 .btn.danger { background: #a82e3d; border-color: #a82e3d; }
+
+.app {width:min(100%,440px); background:linear-gradient(155deg,#184249,#0a2026)}
+.app:not([data-phase="ringing"]) #ring, [data-phase="ringing"] > :not(#ring),
+.app .toolbar, .app .transcript, [data-phase="active"] #startBtn,
+[data-phase="active"] #again,[data-phase="idle"] #muteBtn,[data-phase="idle"] #endBtn {display:none}
+#ring {text-align:center;padding:36px 0 14px}
+#ring small {color:#afd3d2;letter-spacing:.06em}
+#ring h1 {font-size:32px;margin:24px 0 0}
+#ring p {margin:4px 0 18px}
+.avatar {margin:56px auto 34px;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:#267969;font-size:42px;box-shadow:0 0 0 13px #55deaf17,0 0 0 28px #55deaf0b}
+.actions {display:flex;justify-content:space-around;margin-top:76px}
+.app .btn {border-radius:40px;min-height:54px}
+.app .primary {background:#08794c}
+.app .controls {margin-top:42px}
+.app .top {gap:10px}

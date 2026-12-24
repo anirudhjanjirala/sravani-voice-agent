@@ -21,7 +21,10 @@ from server.gemini_session import DEFAULT_MODEL, build_live_config, create_genai
 from server.main import app
 from server.prompt_loader import build_system_prompt, load_business_config
 from server.tenglish import telugu_to_tenglish
-from server.tools import execute_tool, RECORDS_PATH
+from server.tools import execute_tool
+from server import booking_engine
+from datetime import timedelta
+import tempfile
 
 
 def assert_eq(label: str, actual, expected):
@@ -48,15 +51,15 @@ def test_data_and_config():
     assert_eq("services_count", len(h["5_services_and_facilities"]), 200)
 
     biz = load_business_config()
-    assert_eq("default_voice", biz["voice"]["default"], "te-in-techagent-7")
+    assert_eq("default_voice", biz["voice"]["default"], "te-in-csagent-5")
     prompt = build_system_prompt(biz)
     assert_true("prompt_has_yashoda", "Yashoda Hospitals, Secunderabad" in prompt)
     assert_true("prompt_has_no_sai", "sai hospital" not in prompt.lower() and "vijayawada" not in prompt.lower())
 
     cfg = build_live_config(biz=biz)
-    assert_eq("live_voice", cfg.speech_config.voice_config.prebuilt_voice_config.voice_name, "te-in-techagent-7")
+    assert_eq("live_voice", cfg.speech_config.voice_config.prebuilt_voice_config.voice_name, "te-in-csagent-5")
     assert_eq("vad_silence_ms", cfg.realtime_input_config.automatic_activity_detection.silence_duration_ms, 600)
-    assert_eq("tools_count", len(cfg.tools[0].function_declarations), 9)
+    assert_eq("tools_count", len(cfg.tools[0].function_declarations), 16)
     assert_true("no_thinking_config", cfg.thinking_config is None)
     assert_true("has_resumption", cfg.session_resumption is not None)
     assert_true("has_compression", cfg.context_window_compression is not None)
@@ -77,11 +80,14 @@ def test_tools():
     assert_eq("search_doctors(missing)", no_docs["count"], 0)
 
     svcs = execute_tool("search_services", {"query": "mri"})
-    assert_true("search_services(mri)", svcs["count"] >= 1, str([s["name"] for s in svcs["services"]]))
+    assert_true("search_services(mri)", svcs["count"] >= 1, str([s["name"] for s in svcs["tests"]]))
 
     route = execute_tool("route_enquiry", {"enquiry": "fever"})
     assert_true("route_enquiry(fever)", len(route["matches"]) >= 1, str(route["matches"][0]))
 
+    temp = tempfile.TemporaryDirectory()
+    original = booking_engine.RECORDS_PATH
+    RECORDS_PATH = booking_engine.RECORDS_PATH = Path(temp.name) / "records.json"
     # Backup records.json so test leaves workspace clean
     backup = RECORDS_PATH.read_text(encoding="utf-8") if RECORDS_PATH.is_file() else '{"records":[],"bookings":[],"human_requests":[]}'
     try:
@@ -90,7 +96,13 @@ def test_tools():
         assert_eq("create_booking(invalid)", bad["success"], False)
 
         # Valid create -> lookup -> unconfirmed cancel (must fail) -> confirmed cancel (must pass)
-        created = execute_tool("create_booking", {"name": "Test User", "doctor_or_department": "Cardiology", "date": "2026-12-25", "time": "10:00"})
+        doctor = docs["doctors"][0]["name"]
+        date = (booking_engine.now_ist().date() + timedelta(days=8)).isoformat()
+        args = dict(name="Test User", doctor_or_department=doctor, date=date, time="10:00", confirmed=True)
+        assert_eq("no draft", execute_tool("create_booking", args)["success"], False)
+        draft = execute_tool("prepare_booking", dict(name="Test User", doctor_name=doctor, date=date, time="10:00"))
+        args["idempotency_key"] = draft["idempotency_key"]
+        created = execute_tool("create_booking", args)
         assert_eq("create_booking(valid)", created["success"], True)
         bid = created["booking"]["id"]
 
@@ -106,7 +118,8 @@ def test_tools():
         human = execute_tool("request_human", {"reason": "Test callback request"})
         assert_eq("request_human(valid)", human["success"], True)
     finally:
-        RECORDS_PATH.write_text(backup, encoding="utf-8")
+        booking_engine.RECORDS_PATH = original
+        temp.cleanup()
 
 
 def test_tenglish_and_web():
@@ -122,7 +135,7 @@ def test_tenglish_and_web():
     cfg = client.get("/api/config")
     assert_eq("GET /api/config status", cfg.status_code, 200)
     assert_eq("GET /api/config company", cfg.json()["company"], "Yashoda Hospitals, Secunderabad")
-    assert_eq("GET /api/config default_voice", cfg.json()["default_voice"], "te-in-techagent-7")
+    assert_eq("GET /api/config default_voice", cfg.json()["default_voice"], "te-in-csagent-5")
 
 
 async def test_live_gemini_tool_call():
@@ -184,7 +197,8 @@ def main() -> int:
     test_data_and_config()
     test_tools()
     test_tenglish_and_web()
-    asyncio.run(test_live_gemini_tool_call())
+    if "--live" in sys.argv:
+        asyncio.run(test_live_gemini_tool_call())
     print("\nALL INTEGRATION TESTS PASSED!")
     return 0
 

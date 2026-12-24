@@ -63,12 +63,12 @@ def test_supplied_call_regression() -> None:
     print("\n=== 1. Regression Replay: call-20261224-032443 ===")
     biz = load_business_config()
     inbound_prompt = build_system_prompt(biz, call_direction="inbound")
-    check("inbound_no_permission_greeting", "do not ask permission to speak" in inbound_prompt.lower())
+    check("inbound_no_permission_greeting", "without asking permission to speak" in inbound_prompt.lower())
     check("verified_phone_in_prompt", "zero four zero, six seven two three, two three four eight" in inbound_prompt)
     check("no_wrong_0480", "0480" not in inbound_prompt)
 
     outbound_prompt = build_system_prompt(biz, call_direction="outbound")
-    check("outbound_direction_fixed", "call direction (fixed for entire call): outbound" in outbound_prompt.lower())
+    check("outbound_direction_fixed", "call direction (fixed): outbound" in outbound_prompt.lower())
 
     # Step 1: Cardiology doctor search
     docs = search_doctors_authoritative("cardiology")
@@ -251,8 +251,8 @@ def test_100_plus_scenarios() -> None:
     check("api_root", client.get("/").status_code == 200)
     cfg = client.get("/api/config").json()
     check("api_default_direction", cfg["default_direction"] == "inbound")
-    check("api_default_voice", cfg["default_voice"] == "te-in-techagent-7")
-    check("api_tools_12", len(build_live_config().tools[0].function_declarations) == 12)
+    check("api_default_voice", cfg["default_voice"] == "te-in-csagent-5")
+    check("api_tools_16", len(build_live_config().tools[0].function_declarations) == 16)
     check("end_call_tool", execute_tool("end_call", {"reason": "test"}).get("action") == "END_CALL")
     check("phone_format_med", format_phone_grouped("08065906165").startswith("zero eight zero"))
     check("tenglish_clean", all(not ("\u0C00" <= c <= "\u0C7F") for c in telugu_to_tenglish("యశోద హాస్పిటల్స్ సికింద్రాబాద్")))

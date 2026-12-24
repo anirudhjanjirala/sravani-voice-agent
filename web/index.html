@@ -8,11 +8,22 @@
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
-  <main class="app">
+  <main class="app" data-phase="ringing">
+    <section id="ring">
+      <small>INCOMING CALL</small>
+      <div class="avatar">S</div>
+      <h1>Sravani</h1>
+      <p>Yashoda Hospitals · Secunderabad</p>
+      <small>AI practice call · Recorded locally</small>
+      <div class="actions">
+        <button id="decline" class="btn danger">Decline</button>
+        <button id="answer" class="btn primary">Answer</button>
+      </div>
+    </section>
     <header class="top">
       <div>
         <h1 id="title">Sravani · Yashoda Hospitals, Secunderabad</h1>
-        <p class="sub">Natural Tenglish · Gemini Live Speech-to-Speech</p>
+        <p class="sub"><span id="duration">00:00</span> · Practice call</p>
       </div>
       <span id="status" class="badge idle">Ready</span>
     </header>
@@ -20,6 +31,13 @@
     <section class="toolbar">
       <label for="voiceSelect">Voice</label>
       <select id="voiceSelect"></select>
+      <label for="paceSelect">Pace</label>
+      <select id="paceSelect">
+        <option value="0.9">Slow (0.9x)</option>
+        <option value="1" selected>Normal (1.0x)</option>
+        <option value="1.08">Brisk (1.08x)</option>
+      </select>
+      <span id="langBadge" class="pill">Lang: TE</span>
       <span id="latency" class="pill">Response: — ms</span>
     </section>
 
@@ -28,7 +46,7 @@
     <section id="transcript" class="transcript" aria-live="polite"></section>
 
     <section class="controls">
-      <button id="startBtn" class="btn primary">Start</button>
+      <button id="startBtn" class="btn primary">Call hospital</button><button id="again" class="btn">Incoming call</button>
       <button id="muteBtn" class="btn" disabled>Mute</button>
       <button id="endBtn" class="btn danger" disabled>End Call</button>
     </section>

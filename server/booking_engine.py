@@ -88,11 +88,11 @@ def parse_date_string(raw: str, current_dt: datetime | None = None) -> tuple[dat
     if not s:
         return None, False, "Date is required."
 
-    if s in {"today", "ivala", "ee roju", "ieroju"}:
+    if s in {"today", "ivala", "ee roju", "ieroju", "aaj", "आज", "innaiku", "inniki", "indru", "இன்று", "இன்னைக்கு"}:
         return today, True, None
-    if s in {"tomorrow", "repu"}:
+    if s in {"tomorrow", "repu", "kal", "कल", "naalai", "naalaiku", "நாளை", "நாளைக்கு"}:
         return today + timedelta(days=1), True, None
-    if s in {"day after tomorrow", "ellundi"}:
+    if s in {"day after tomorrow", "ellundi", "parson", "parso", "परसों", "naalanniku", "marunaal", "நாளன்னைக்கு"}:
         return today + timedelta(days=2), True, None
 
     # ISO YYYY-MM-DD
@@ -139,15 +139,15 @@ def parse_time_string(raw: str) -> tuple[dt_time | None, str | None]:
     s = (raw or "").strip().lower()
     if not s:
         return None, "Time is required."
-    s = re.sub(r"\bmorning\b", "am", s)
-    s = re.sub(r"\b(?:evening|afternoon|night)\b", "pm", s)
+    s = re.sub(r"\b(?:morning|subah|kaalai|udayam|poddunna)\b|सुबह|காலை", "am", s)
+    s = re.sub(r"\b(?:evening|afternoon|night|shaam|dopahar|maalai|madhiyam|madhyanam|saayantram)\b|शाम|दोपहर|மாலை|மதியம்", "pm", s)
 
-    m = re.search(r"(\d{1,2})(?::(\d{2}))?\s*(am|pm)?", s)
+    m = re.search(r"(?:(am|pm)\s*)?(\d{1,2})(?::(\d{2}))?(?:\s*(am|pm))?", s)
     if not m:
         return None, f"Could not understand time '{raw}'. Use HH:MM (24-hour)."
-    hour = int(m.group(1))
-    minute = int(m.group(2) or "0")
-    meridiem = m.group(3)
+    hour = int(m.group(2))
+    minute = int(m.group(3) or "0")
+    meridiem = m.group(4) or m.group(1)
 
     if minute < 0 or minute > 59:
         return None, f"Invalid minutes in time '{raw}'."
@@ -412,7 +412,7 @@ def commit_booking(
     current_dt: datetime | None = None,
 ) -> dict:
     """Atomically commit a booking ONLY after validation + explicit confirmation."""
-    if not confirmed:
+    if confirmed is not True:
         return {
             "success": False,
             "booking_status": "AWAITING_CONFIRMATION",
@@ -449,6 +449,8 @@ def commit_booking(
         if existing_id:
             for b in records["bookings"]:
                 if b.get("id") == existing_id:
+                    if b.get("slot_id") != slot_id or b.get("name") != clean_name:
+                        return {"success": False, "booking_status": "FAILED", "error": "Booking details changed. Prepare again."}
                     return {
                         "success": True,
                         "booking_status": b.get("status", "CONFIRMED"),
@@ -466,6 +468,10 @@ def commit_booking(
                     "error": "Aa slot already book ayipoyindandi. Vere time choose cheyandi.",
                 }
 
+        draft = records["drafts"].get(idem_key)
+        if not draft or draft["slot_id"] != slot_id or draft["patient_name"] != clean_name:
+            return {"success": False, "booking_status": "AWAITING_CONFIRMATION",
+                    "error": "Prepare the current details and request confirmation first."}
         booking_id = "YSH-" + uuid.uuid4().hex[:6].upper()
         booking = {
             "id": booking_id,
@@ -554,7 +560,7 @@ def reschedule_booking_atomic(
     current_dt: datetime | None = None,
 ) -> dict:
     """Atomically reschedule an existing demo booking after explicit caller confirmation."""
-    if not confirmed:
+    if confirmed is not True:
         return {
             "success": False,
             "status": "UNVERIFIED",
@@ -618,7 +624,7 @@ def reschedule_booking_atomic(
 
 def cancel_booking_atomic(record_id: str, confirmed: bool = False) -> dict:
     """Cancel a booking only after explicit caller confirmation."""
-    if not confirmed:
+    if confirmed is not True:
         return {
             "success": False,
             "booking_status": "AWAITING_CONFIRMATION",

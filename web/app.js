@@ -4,12 +4,20 @@ const statusEl = document.getElementById("status");
 const bannerEl = document.getElementById("banner");
 const transcriptEl = document.getElementById("transcript");
 const voiceSelect = document.getElementById("voiceSelect");
+const paceSelect = document.getElementById("paceSelect");
+const langBadge = document.getElementById("langBadge");
 const latencyEl = document.getElementById("latency");
 const startBtn = document.getElementById("startBtn");
 const muteBtn = document.getElementById("muteBtn");
 const endBtn = document.getElementById("endBtn");
 
+const app = document.querySelector(".app");
+const phase = value => app.dataset.phase = value;
+let ticker, closeTimer, started;
 let ws = null;
+document.querySelector("#answer").onclick = () => startCall("outbound");
+document.querySelector("#decline").onclick = () => phase("idle");
+document.querySelector("#again").onclick = () => phase("ringing");
 let micCtx = null;
 let micStream = null;
 let workletNode = null;
@@ -24,7 +32,28 @@ let turnCompleteReceived = false;
 let waitRequested = false;
 let toolBusy = false;
 let endingCall = false;
+let activeLang = "te";
 let lastBubble = { role: null, el: null, text: "" };
+
+const LANG_LABELS = { te: "TE", hi: "HI", ta: "TA", en: "EN" };
+const SILENCE_CHECK_PROMPTS = {
+  te: "Caller has been silent for 10 seconds. Ask gently once in Tenglish: 'Hello, line lo unnaara?'",
+  hi: "Caller has been silent for 10 seconds. Ask gently once in Hindi: 'Hello, kya aap line par hain?'",
+  ta: "Caller has been silent for 10 seconds. Ask gently once in Tamil: 'Hello, line la irukkeengala?'",
+  en: "Caller has been silent for 10 seconds. Ask gently once in English: 'Hello, are you still on the line?'",
+};
+const SILENCE_CLOSE_PROMPTS = {
+  te: "Still silent after check-in. Close gently in Tenglish and call end_call: 'Sare, tarvaatha call cheyandi. Bye!'",
+  hi: "Still silent after check-in. Close gently in Hindi and call end_call: 'Theek hai ji, baad mein call kijiye. Bye!'",
+  ta: "Still silent after check-in. Close gently in Tamil and call end_call: 'Seri nga, appuram call pannunga. Bye!'",
+  en: "Still silent after check-in. Close gently in English and call end_call: 'Alright, please call back whenever convenient. Bye!'",
+};
+
+function setLangBadge(code) {
+  if (!code || !LANG_LABELS[code]) return;
+  activeLang = code;
+  if (langBadge) langBadge.textContent = "Lang: " + LANG_LABELS[code];
+}
 
 function setStatus(label, cls) {
   statusEl.textContent = label;
@@ -101,6 +130,8 @@ function playPcm24k(arrayBuffer) {
   buffer.copyToChannel(float32, 0);
 
   const src = playCtx.createBufferSource();
+  const rate = Number(paceSelect?.value || 1.0);
+  src.playbackRate.value = rate;
   const gain = playCtx.createGain();
   gain.gain.value = 1.0;
   src.buffer = buffer;
@@ -109,9 +140,9 @@ function playPcm24k(arrayBuffer) {
 
   // 40 ms jitter buffer pre-roll avoids choppy gaps without adding latency
   const now = playCtx.currentTime;
-  if (playQueueTime < now + 0.04) playQueueTime = now + 0.04;
+  if (playQueueTime <= now) playQueueTime = now + 0.04;
   src.start(playQueueTime);
-  playQueueTime += buffer.duration;
+  playQueueTime += buffer.duration / rate;
 
   const entry = { src, gain };
   activeSources.push(entry);
@@ -143,15 +174,15 @@ function armSilenceTimer() {
     if (silencePrompts === 1) {
       ws.send(JSON.stringify({
         type: "prompt",
-        text: "Caller has been silent for 10 seconds. Ask gently once: 'Hello, line lo unnaara?'",
+        text: SILENCE_CHECK_PROMPTS[activeLang] || SILENCE_CHECK_PROMPTS.te,
       }));
     } else if (silencePrompts === 2) {
       endingCall = true;
       ws.send(JSON.stringify({
         type: "prompt",
-        text: "Still silent after check-in. Close gently and call end_call: 'Sare, tarvaatha call cheyandi. Bye!'",
+        text: SILENCE_CLOSE_PROMPTS[activeLang] || SILENCE_CLOSE_PROMPTS.te,
       }));
-      setTimeout(endCall, 2500);
+      closeTimer = setTimeout(endCall, 7000);
     }
   }, delayMs);
 }
@@ -172,7 +203,9 @@ async function loadConfig() {
   }
 }
 
-async function startCall() {
+async function startCall(direction = "inbound") {
+  phase("active");
+  document.querySelector("#duration").textContent = "00:00";
   showBanner("");
   transcriptEl.replaceChildren();
   lastBubble = { role: null, el: null, text: "" };
@@ -182,6 +215,7 @@ async function startCall() {
   toolBusy = false;
   endingCall = false;
   muted = false;
+  setLangBadge("te");
   latencyEl.textContent = "Response: — ms";
   startBtn.disabled = true;
   voiceSelect.disabled = true;
@@ -203,26 +237,34 @@ async function startCall() {
         : "No microphone found or mic unavailable."
     );
     setStatus("Ready", "idle");
+    phase("idle");
     startBtn.disabled = false;
     voiceSelect.disabled = false;
     return;
   }
 
+  try {
   playCtx = new AudioContext({ sampleRate: 24000 });
   playQueueTime = playCtx.currentTime;
 
   const proto = location.protocol === "https:" ? "wss" : "ws";
   const voice = encodeURIComponent(voiceSelect.value || "te-in-csagent-5");
-  ws = new WebSocket(`${proto}://${location.host}/ws?voice=${voice}&direction=inbound`);
+  ws = new WebSocket(`${proto}://${location.host}/ws?voice=${voice}&direction=${direction}`);
   ws.binaryType = "arraybuffer";
 
+  const socket = ws;
   ws.onopen = async () => {
+    if (socket !== ws) return;
+    try {
     callActive = true;
     muteBtn.disabled = false;
     endBtn.disabled = false;
 
-    micCtx = new AudioContext();
+    const context = micCtx = new AudioContext();
+    await Promise.all([context.resume(), playCtx.resume()]);
+    if (ws !== socket) return;
     await micCtx.audioWorklet.addModule("/static/mic-worklet.js");
+    if (socket !== ws) return;
     const source = micCtx.createMediaStreamSource(micStream);
     workletNode = new AudioWorkletNode(micCtx, "mic-pcm16-processor");
     workletNode.port.onmessage = (event) => {
@@ -236,16 +278,23 @@ async function startCall() {
         }
         const rms = Math.sqrt(sumSq / (samples.length / 4));
         if (rms > 0.025) {
-          clearSilenceTimer();
+          if (turnCompleteReceived) armSilenceTimer();
         }
         ws.send(event.data);
       }
     };
     source.connect(workletNode);
     workletNode.connect(micCtx.destination);
+    } catch {
+      if (socket === ws) {
+        showBanner("Mic start avvaledu. Try again.");
+        endCall();
+      }
+    }
   };
 
   ws.onmessage = (event) => {
+    if (socket !== ws) return;
     if (event.data instanceof ArrayBuffer) {
       playPcm24k(event.data);
       return;
@@ -253,6 +302,13 @@ async function startCall() {
     const msg = JSON.parse(event.data);
     if (msg.type === "status") {
       const s = msg.state;
+      if (s === "listening" && !ticker) {
+        started = Date.now();
+        ticker = setInterval(() => {
+          const seconds = Math.floor((Date.now()-started)/1000);
+          document.querySelector("#duration").textContent = [Math.floor(seconds/60), seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
+        }, 1000);
+      }
       setStatus(s[0].toUpperCase() + s.slice(1), s);
       if (s === "speaking") {
         turnCompleteReceived = false;
@@ -265,10 +321,13 @@ async function startCall() {
     } else if (msg.type === "tool_busy") {
       toolBusy = Boolean(msg.busy);
       if (toolBusy) clearSilenceTimer();
+    } else if (msg.type === "language") {
+      setLangBadge(msg.code);
     } else if (msg.type === "user_transcript") {
       silencePrompts = 0;
       turnCompleteReceived = false;
       waitRequested = Boolean(msg.wait_requested);
+      if (msg.language) setLangBadge(msg.language);
       if (msg.termination_requested) endingCall = true;
       clearSilenceTimer();
       appendTranscript("user", msg.text);
@@ -285,22 +344,28 @@ async function startCall() {
       clearSilenceTimer();
       // Give final short farewell audio at most 1.8 s to drain, then cleanly disconnect
       const remainingMs = playCtx ? Math.max(0, Math.round((playQueueTime - playCtx.currentTime) * 1000)) : 0;
-      setTimeout(endCall, Math.min(1800, remainingMs + 150));
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(endCall, remainingMs + 150);
     } else if (msg.type === "error") {
       showBanner(msg.message);
       endCall();
     } else if (msg.type === "info") {
-      showBanner(msg.message);
+      if (!msg.message.startsWith("Checked:")) showBanner(msg.message);
     }
   };
 
   ws.onerror = () => {
+    if (ws !== socket) return;
     showBanner("WebSocket connection error.");
   };
 
   ws.onclose = () => {
-    if (callActive) endCall();
+    if (socket === ws && !closeTimer) endCall();
   };
+  } catch {
+    showBanner("Audio unavailable. Try again.");
+    endCall();
+  }
 }
 
 function toggleMute() {
@@ -319,6 +384,10 @@ function toggleMute() {
 }
 
 function endCall() {
+  clearInterval(ticker);
+  clearTimeout(closeTimer);
+  ticker = closeTimer = null;
+  phase("idle");
   callActive = false;
   turnCompleteReceived = false;
   waitRequested = false;
@@ -356,7 +425,7 @@ function endCall() {
   setStatus("Ready", "idle");
 }
 
-startBtn.addEventListener("click", startCall);
+startBtn.addEventListener("click", () => startCall());
 muteBtn.addEventListener("click", toggleMute);
 endBtn.addEventListener("click", endCall);
 loadConfig();
