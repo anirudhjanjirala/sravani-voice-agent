@@ -303,7 +303,11 @@ async def test_live_gemini_regressions() -> None:
         print(f"Live past-date tools: {tools_called}")
         print(f"Live past-date reply: {reply1}")
         check("live_no_false_2026_booking", "create_booking" not in tools_called or "2026" not in reply1.lower())
-        check("live_mentions_2027_or_past", "2027" in reply1 or "ayipoy" in reply1.lower() or "past" in reply1.lower() or "2026" in reply1, reply1)
+        check(
+            "live_mentions_2027_or_past",
+            any(k in reply1.lower() for k in ("2027", "twenty twenty-seven", "ayipoy", "aipoy", "past", "2026", "twenty twenty-six")),
+            reply1,
+        )
 
         # Test 2: Immediate termination regression
         tools_called.clear()

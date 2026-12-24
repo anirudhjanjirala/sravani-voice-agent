@@ -7,6 +7,7 @@ import os
 from google import genai
 from google.genai import types
 
+from server.call_state import LanguageCode
 from server.prompt_loader import build_system_prompt, load_business_config
 from server.tools import get_tool_declarations
 
@@ -23,13 +24,18 @@ def build_live_config(
     resumption_handle: str | None = None,
     biz: dict | None = None,
     call_direction: str = "inbound",
+    *,
+    active_language: LanguageCode = "te",
+    state_context: str = "",
 ) -> types.LiveConnectConfig:
-    """Build LiveConnectConfig following the exact project requirements.
+    """Build LiveConnectConfig following project requirements.
 
     - response_modalities: ["AUDIO"]
-    - No language_code set (auto-detects Tenglish / Telugu / English)
+    - No language_code set (supports runtime TE / HI / TA / EN switching)
     - No thinking_config set
-    - VAD silence_duration_ms & prefix_padding_ms from business.yaml
+    - Patient VAD: END_SENSITIVITY_LOW, silence_duration_ms & prefix_padding_ms from business.yaml
+    - TURN_INCLUDES_ONLY_ACTIVITY so background noise doesn't trigger false turns
+    - START_OF_ACTIVITY_INTERRUPTS so caller always owns the floor
     - Input & output audio transcription enabled with custom_vocabulary
     - Context window compression & session resumption enabled
     """
@@ -37,8 +43,8 @@ def build_live_config(
     voice_cfg = data.get("voice", {})
     selected_voice = (voice_name or voice_cfg.get("default") or "te-in-csagent-5").strip()
     vad_cfg = data.get("vad", {})
-    silence_ms = int(vad_cfg.get("silence_duration_ms", 600))
-    prefix_padding_ms = int(vad_cfg.get("prefix_padding_ms", 150))
+    silence_ms = int(vad_cfg.get("silence_duration_ms", 1000))
+    prefix_padding_ms = int(vad_cfg.get("prefix_padding_ms", 250))
     custom_vocab = [str(w) for w in data.get("custom_vocabulary", []) if str(w).strip()]
 
     input_transcription = types.AudioTranscriptionConfig(
@@ -52,17 +58,24 @@ def build_live_config(
                 prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=selected_voice)
             )
         ),
-        system_instruction=build_system_prompt(data, call_direction=call_direction),
+        system_instruction=build_system_prompt(
+            data,
+            call_direction=call_direction,
+            active_language=active_language,
+            state_context=state_context,
+        ),
         tools=get_tool_declarations(),
         input_audio_transcription=input_transcription,
         output_audio_transcription=types.AudioTranscriptionConfig(),
         realtime_input_config=types.RealtimeInputConfig(
+            activity_handling=types.ActivityHandling.START_OF_ACTIVITY_INTERRUPTS,
+            turn_coverage=types.TurnCoverage.TURN_INCLUDES_ONLY_ACTIVITY,
             automatic_activity_detection=types.AutomaticActivityDetection(
                 start_of_speech_sensitivity=types.StartSensitivity.START_SENSITIVITY_HIGH,
                 end_of_speech_sensitivity=types.EndSensitivity.END_SENSITIVITY_LOW,
                 prefix_padding_ms=prefix_padding_ms,
                 silence_duration_ms=silence_ms,
-            )
+            ),
         ),
         context_window_compression=types.ContextWindowCompressionConfig(
             sliding_window=types.SlidingWindow(),

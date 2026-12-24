@@ -7,6 +7,8 @@ from pathlib import Path
 import yaml
 
 from server.booking_engine import now_ist
+from server.call_state import LANGUAGE_NAMES, LanguageCode
+from server.environment import get_environment_config
 from server.tools import format_phone_grouped
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,12 +45,31 @@ def _format_business_info(biz: dict) -> str:
     return "\n".join(lines)
 
 
-def build_system_prompt(biz: dict | None = None, call_direction: str = "inbound") -> str:
+def build_system_prompt(
+    biz: dict | None = None,
+    call_direction: str = "inbound",
+    *,
+    active_language: LanguageCode = "te",
+    state_context: str = "",
+) -> str:
     data = biz if biz is not None else load_business_config()
     template = PROMPT_PATH.read_text(encoding="utf-8")
     current = now_ist()
     direction = "outbound" if str(call_direction).lower() == "outbound" else "inbound"
-    return template.format(
+    env_cfg = get_environment_config()
+    if env_cfg.is_production and not env_cfg.booking_api_configured:
+        env_line = (
+            "PRODUCTION MODE — LIVE BOOKING BACKEND NOT CONNECTED: "
+            "Do NOT claim or simulate live hospital bookings. Report honestly that live booking integration is temporarily unavailable."
+        )
+    elif env_cfg.is_production:
+        env_line = "PRODUCTION MODE — live hospital booking backend connected."
+    else:
+        env_line = (
+            f"ENVIRONMENT: {env_cfg.env.upper()} ({env_cfg.booking_mode}). "
+            "Never misrepresent simulated bookings as real hospital reservations."
+        )
+    rendered = template.format(
         AGENT_NAME=data.get("agent_name", "Sravani"),
         COMPANY=data.get("company", "Yashoda Hospitals, Secunderabad"),
         LOCATION=data.get("location", "Alexander Road, Kummari Guda, Shivaji Nagar, Secunderabad, Telangana 500003"),
@@ -56,5 +77,13 @@ def build_system_prompt(biz: dict | None = None, call_direction: str = "inbound"
         CALL_DIRECTION=direction,
         CURRENT_DATE_IST=current.strftime("%Y-%m-%d (%A, %B %d, %Y)"),
         CURRENT_TIME_IST=current.strftime("%H:%M IST"),
-        BUSINESS_INFO=_format_business_info(data),
+        BUSINESS_INFO=env_line + "\n" + _format_business_info(data),
     )
+    if state_context or active_language != "te":
+        runtime_block = (
+            "\n\n# RUNTIME LANGUAGE & CONTEXT OVERRIDE\n"
+            f"- Current active language: {LANGUAGE_NAMES[active_language]} [{active_language}].\n"
+            + (f"- {state_context}\n" if state_context else "")
+        )
+        rendered += runtime_block
+    return rendered

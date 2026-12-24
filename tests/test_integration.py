@@ -58,7 +58,7 @@ def test_data_and_config():
 
     cfg = build_live_config(biz=biz)
     assert_eq("live_voice", cfg.speech_config.voice_config.prebuilt_voice_config.voice_name, "te-in-csagent-5")
-    assert_eq("vad_silence_ms", cfg.realtime_input_config.automatic_activity_detection.silence_duration_ms, 600)
+    assert_eq("vad_silence_ms", cfg.realtime_input_config.automatic_activity_detection.silence_duration_ms, 1000)
     assert_eq("tools_count", len(cfg.tools[0].function_declarations), 16)
     assert_true("no_thinking_config", cfg.thinking_config is None)
     assert_true("has_resumption", cfg.session_resumption is not None)

@@ -44,23 +44,23 @@ def check(label: str, cond: bool, detail: str = "") -> None:
 
 
 def test_local_multilingual() -> None:
-    print("=== 1. Language Auto-Detection & Sticky Switching ===")
+    print("=== 1. Consent-Based Language Switching & Sticky Lock ===")
     st = CallState()
     check("default_te", st.active_language == "te")
 
-    st.observe_user_utterance("Namaste, mujhe Cardiology doctor ka appointment chahiye.")
-    check("switch_to_hi_roman", st.active_language == "hi", st.active_language)
+    st.observe_user_utterance("Hindi mein baat karo na.")
+    check("switch_to_hi_explicit", st.active_language == "hi", st.active_language)
 
     st.observe_user_utterance("Anirudh")
     check("sticky_hi_on_name", st.active_language == "hi", st.active_language)
 
-    st.observe_user_utterance("Vanakkam, enakku naalai kaalai appointment venum.")
-    check("switch_to_ta_roman", st.active_language == "ta", st.active_language)
+    st.observe_user_utterance("Tamil lo matlaadu.")
+    check("switch_to_ta_explicit", st.active_language == "ta", st.active_language)
 
-    st.observe_user_utterance("I want to check available slots for tomorrow.")
-    check("switch_to_en", st.active_language == "en", st.active_language)
+    st.observe_user_utterance("Please continue in English.")
+    check("switch_to_en_explicit", st.active_language == "en", st.active_language)
 
-    st.observe_user_utterance("Naaku repu morning slot kaavaali andi.")
+    st.observe_user_utterance("తెలుగులో మాట్లాడు.")
     check("switch_back_to_te", st.active_language == "te", st.active_language)
 
     # Native scripts

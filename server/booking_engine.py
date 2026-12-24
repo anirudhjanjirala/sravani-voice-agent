@@ -23,6 +23,8 @@ from datetime import date, datetime, time as dt_time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from server.environment import get_environment_config
+
 ROOT = Path(__file__).resolve().parent.parent
 RECORDS_PATH = ROOT / "data" / "records.json"
 try:
@@ -244,6 +246,7 @@ def validate_date_time(
     return {
         "valid": True,
         "validated_date": parsed_date.isoformat(),
+        "validated_weekday": parsed_date.strftime("%A"),
         "validated_time": parsed_time.strftime("%H:%M"),
         "sunday_note": sunday_note,
         "current_date_ist": ref.date().isoformat(),
@@ -286,7 +289,12 @@ def check_slot_availability(
     branch: str = "Secunderabad",
     current_dt: datetime | None = None,
 ) -> dict:
-    """Validate date/time and check atomic local slot occupancy."""
+    """Validate date/time and check slot occupancy.
+
+    In production mode without an authorized hospital booking backend, reports the
+    integration blocker honestly instead of returning a simulated slot as live.
+    """
+    env_cfg = get_environment_config()
     v = validate_date_time(date_str, time_str, current_dt=current_dt)
     if not v["valid"]:
         return {
@@ -297,6 +305,20 @@ def check_slot_availability(
             "suggested_date": v.get("suggested_date"),
             "requires_year_confirmation": v.get("requires_year_confirmation", False),
             "current_date_ist": v["current_date_ist"],
+        }
+
+    if env_cfg.is_production and not env_cfg.booking_api_configured:
+        return {
+            "available": False,
+            "status": "TEMPORARILY_UNAVAILABLE",
+            "availability_status": "PRODUCTION_BACKEND_UNAVAILABLE",
+            "booking_status": "BLOCKED",
+            "booking_mode": env_cfg.booking_mode,
+            "hospital_schedule_verified": False,
+            "message": (
+                "Live hospital scheduling backend is not connected in production mode. "
+                "Cannot verify live slot availability right now."
+            ),
         }
 
     slot_id = make_slot_id(branch, doctor_id, v["validated_date"], v["validated_time"])
@@ -313,6 +335,7 @@ def check_slot_availability(
             "availability_status": "OCCUPIED",
             "booking_status": "DRAFT",
             "slot_id": slot_id,
+            "booking_mode": env_cfg.booking_mode,
             "message": "Aa slot already booked undhandi. Vere time check cheyamantara?",
         }
 
@@ -324,10 +347,16 @@ def check_slot_availability(
         "doctor_name": doctor_name,
         "branch": branch,
         "validated_date": v["validated_date"],
+        "validated_weekday": v["validated_weekday"],
         "validated_time": v["validated_time"],
         "slot_id": slot_id,
         "sunday_note": v.get("sunday_note"),
-        "note": "Demo local slot is free. Real hospital schedule must be confirmed with appointment desk.",
+        "booking_mode": env_cfg.booking_mode,
+        "hospital_schedule_verified": False,
+        "note": (
+            f"Simulated slot free ({env_cfg.env} environment). "
+            "Do NOT claim this is a live hospital reservation."
+        ),
     }
 
 
@@ -376,6 +405,7 @@ def prepare_booking_draft(
         "doctor_id": doctor_id,
         "doctor_name": doctor_name,
         "date": slot["validated_date"],
+        "weekday": slot.get("validated_weekday"),
         "time": slot["validated_time"],
         "slot_id": slot["slot_id"],
         "booking_status": "AWAITING_CONFIRMATION",
@@ -389,12 +419,15 @@ def prepare_booking_draft(
 
     return {
         "ready_for_confirmation": True,
+        "booking_created": False,
+        "do_not_invent_booking_id": True,
         "booking_status": "AWAITING_CONFIRMATION",
         "idempotency_key": idem_key,
         "draft": draft,
         "read_back_instruction": (
             f"Read back name ({clean_name}), doctor ({doctor_name}), date ({slot['validated_date']}), "
-            f"time ({slot['validated_time']}), and ask caller to explicitly confirm before calling create_booking."
+            f"time ({slot['validated_time']}), and ask caller to explicitly confirm ONCE before calling create_booking. "
+            "Booking is NOT created yet — NEVER say confirmed or read any YSH booking ID now."
         ),
     }
 
@@ -438,6 +471,20 @@ def commit_booking(
             "requires_year_confirmation": v.get("requires_year_confirmation", False),
         }
 
+    env_cfg = get_environment_config()
+    if env_cfg.is_production and not env_cfg.booking_api_configured:
+        return {
+            "success": False,
+            "status": "TEMPORARILY_UNAVAILABLE",
+            "booking_status": "BLOCKED",
+            "booking_mode": env_cfg.booking_mode,
+            "reason_code": "PRODUCTION_BACKEND_UNAVAILABLE",
+            "error": (
+                "Authorized hospital booking backend is not connected in production mode. "
+                "Local simulation is disabled in production; no appointment was created."
+            ),
+        }
+
     slot_id = make_slot_id(branch, doctor_id, v["validated_date"], v["validated_time"])
     idem_key = (idempotency_key or "").strip().upper() or make_idempotency_key(clean_name, slot_id)
 
@@ -470,8 +517,16 @@ def commit_booking(
 
         draft = records["drafts"].get(idem_key)
         if not draft or draft["slot_id"] != slot_id or draft["patient_name"] != clean_name:
-            return {"success": False, "booking_status": "AWAITING_CONFIRMATION",
-                    "error": "Prepare the current details and request confirmation first."}
+            return {
+                "success": False,
+                "status": "UNVERIFIED",
+                "booking_status": "AWAITING_CONFIRMATION",
+                "do_not_invent_booking_id": True,
+                "error": (
+                    "Booking NOT created yet. Call prepare_booking first, wait for explicit yes, "
+                    "then call create_booking with the returned idempotency_key. NEVER invent a YSH booking ID!"
+                ),
+            }
         booking_id = "YSH-" + uuid.uuid4().hex[:6].upper()
         booking = {
             "id": booking_id,
@@ -486,8 +541,9 @@ def commit_booking(
             "date": v["validated_date"],
             "time": v["validated_time"],
             "status": "CONFIRMED",
-            "booking_type": "DEMO_LOCAL",
-            "is_demo": True,
+            "booking_type": env_cfg.booking_mode,
+            "environment": env_cfg.env,
+            "is_demo": env_cfg.allow_local_simulation,
             "hospital_schedule_verified": False,
             "created_at": now_ist().isoformat(timespec="seconds"),
         }
@@ -567,6 +623,18 @@ def reschedule_booking_atomic(
             "booking_status": "AWAITING_CONFIRMATION",
             "error": "Explicit caller confirmation is required before rescheduling.",
         }
+    env_cfg = get_environment_config()
+    if env_cfg.is_production and not env_cfg.booking_api_configured:
+        return {
+            "success": False,
+            "status": "TEMPORARILY_UNAVAILABLE",
+            "booking_status": "BLOCKED",
+            "booking_mode": env_cfg.booking_mode,
+            "error": (
+                "Authorized hospital booking backend is not connected in production mode. "
+                "Local simulation is disabled; no appointment was rescheduled."
+            ),
+        }
     rid = (record_id or "").strip().upper()
     v = validate_date_time(new_date, new_time, current_dt=current_dt)
     if not v["valid"]:
@@ -629,6 +697,18 @@ def cancel_booking_atomic(record_id: str, confirmed: bool = False) -> dict:
             "success": False,
             "booking_status": "AWAITING_CONFIRMATION",
             "error": "Explicit caller confirmation is required before cancelling.",
+        }
+    env_cfg = get_environment_config()
+    if env_cfg.is_production and not env_cfg.booking_api_configured:
+        return {
+            "success": False,
+            "status": "TEMPORARILY_UNAVAILABLE",
+            "booking_status": "BLOCKED",
+            "booking_mode": env_cfg.booking_mode,
+            "error": (
+                "Authorized hospital booking backend is not connected in production mode. "
+                "Local simulation is disabled; no appointment was cancelled."
+            ),
         }
     rid = (record_id or "").strip().upper()
     if not rid:

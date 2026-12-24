@@ -30,6 +30,8 @@ from server.booking_engine import (
 )
 from server.doctor_search import EMPTY_MESSAGE, search_doctors_authoritative
 
+from server.environment import get_environment_config
+
 ROOT = Path(__file__).resolve().parent.parent
 HOSPITAL_PATH = ROOT / "data" / "hospital.json"
 
@@ -183,10 +185,15 @@ def get_doctor_schedule(doctor_name: str = "", branch: str = "Secunderabad") -> 
         "doctor_name": doc["name"],
         "branch": doc["branch"],
         "opd_schedule": sched,
+        "do_not_refuse": not bool(sched),
         "message": (
             None
             if sched
-            else f"{doc['name']} OPD schedule ee database lo inka update avvaledhandi (live hospital schedule connected kaadhu)."
+            else (
+                f"{doc['name']} OPD schedule ee database lo inka update avvaledhu (UNVERIFIED — "
+                "do NOT say 'veelundadu' or that slots are unavailable! Say honestly that live OPD "
+                "timings aren't updated in this database yet, and ask what date/time they prefer)."
+            )
         ),
     }
 
@@ -203,12 +210,16 @@ def get_available_slots(doctor_name: str, date: str, time: str, department: str 
         time_str=time,
         branch=branch,
     )
-    has_live_schedule = False  # No hospital scheduling integration
-    slot["status"] = "AVAILABLE" if slot.get("available") else "UNAVAILABLE"
+    env_cfg = get_environment_config()
+    has_live_schedule = env_cfg.is_production and env_cfg.booking_api_configured
+    slot["status"] = slot.get("status") or ("AVAILABLE" if slot.get("available") else "UNAVAILABLE")
     slot["live_hospital_schedule_verified"] = has_live_schedule
-    slot["booking_mode"] = "DEMO_LOCAL"
+    slot["booking_mode"] = env_cfg.booking_mode
     if not has_live_schedule and slot.get("available"):
-        slot["note"] = "Practice slot only. Explain that no actual hospital appointment will be made."
+        slot["note"] = (
+            f"Simulated slot ({env_cfg.env} environment). "
+            "Do NOT claim this is a live hospital reservation."
+        )
     return slot
 
 
@@ -286,8 +297,9 @@ def prepare_booking(name: str, doctor_name: str, date: str, time: str, departmen
         time_str=time,
         branch=branch,
     )
+    env_cfg = get_environment_config()
     res["status"] = "AVAILABLE" if res.get("ready_for_confirmation") else "UNAVAILABLE"
-    res["booking_mode"] = "DEMO_LOCAL"
+    res["booking_mode"] = env_cfg.booking_mode
     return res
 
 

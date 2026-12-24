@@ -33,21 +33,36 @@ let waitRequested = false;
 let toolBusy = false;
 let endingCall = false;
 let activeLang = "te";
+let convState = "LISTENING";
+let recommendedWaitMs = 0;
+let speechFrames = 0;
+let quietFrames = 0;
+let userSpeakingSent = false;
+let reportedPlayedForTurn = false;
 let lastBubble = { role: null, el: null, text: "" };
 
 const LANG_LABELS = { te: "TE", hi: "HI", ta: "TA", en: "EN" };
 const SILENCE_CHECK_PROMPTS = {
-  te: "Caller has been silent for 10 seconds. Ask gently once in Tenglish: 'Hello, line lo unnaara?'",
-  hi: "Caller has been silent for 10 seconds. Ask gently once in Hindi: 'Hello, kya aap line par hain?'",
-  ta: "Caller has been silent for 10 seconds. Ask gently once in Tamil: 'Hello, line la irukkeengala?'",
-  en: "Caller has been silent for 10 seconds. Ask gently once in English: 'Hello, are you still on the line?'",
+  te: "Caller has been silent after your question. Ask gently once in natural Tenglish (no repeated filler): 'Hello, vinipisthondha?'",
+  hi: "Caller has been silent after your question. Ask gently once in natural Hindi (no 'ji bilkul'): 'Hello, aap sun pa rahe hain?'",
+  ta: "Caller has been silent after your question. Ask gently once in natural Tamil (zero Telugu words): 'Hello, kekkudhaa?'",
+  en: "Caller has been silent after your question. Ask gently once in English: 'Hello, are you still there?'",
 };
 const SILENCE_CLOSE_PROMPTS = {
   te: "Still silent after check-in. Close gently in Tenglish and call end_call: 'Sare, tarvaatha call cheyandi. Bye!'",
-  hi: "Still silent after check-in. Close gently in Hindi and call end_call: 'Theek hai ji, baad mein call kijiye. Bye!'",
-  ta: "Still silent after check-in. Close gently in Tamil and call end_call: 'Seri nga, appuram call pannunga. Bye!'",
-  en: "Still silent after check-in. Close gently in English and call end_call: 'Alright, please call back whenever convenient. Bye!'",
+  hi: "Still silent after check-in. Close gently in Hindi and call end_call: 'Theek hai, baad mein call kijiye. Bye!'",
+  ta: "Still silent after check-in. Close gently in Tamil (zero Telugu words) and call end_call: 'Seri, appuram call pannunga. Bye!'",
+  en: "Still silent after check-in. Close gently in English and call end_call: 'Alright, please call back anytime. Bye!'",
 };
+
+// States during which the silence timer must NEVER fire
+const SILENCE_BLOCKED_STATES = new Set([
+  "CUSTOMER_SPEAKING",
+  "PROCESSING",
+  "TOOL_EXECUTION",
+  "AGENT_SPEAKING",
+  "CALL_ENDING",
+]);
 
 function setLangBadge(code) {
   if (!code || !LANG_LABELS[code]) return;
@@ -124,7 +139,8 @@ function playPcm24k(arrayBuffer) {
 
   const float32 = new Float32Array(int16.length);
   for (let i = 0; i < int16.length; i++) {
-    float32[i] = Math.max(-1, Math.min(1, int16[i] / 32768));
+    // 0.94 headroom avoids harsh digital clipping on occasional loud 24 kHz peaks
+    float32[i] = Math.max(-1, Math.min(1, (int16[i] / 32768) * 0.94));
   }
   const buffer = playCtx.createBuffer(1, float32.length, 24000);
   buffer.copyToChannel(float32, 0);
@@ -142,6 +158,10 @@ function playPcm24k(arrayBuffer) {
   const now = playCtx.currentTime;
   if (playQueueTime <= now) playQueueTime = now + 0.04;
   src.start(playQueueTime);
+  if (!reportedPlayedForTurn && ws && ws.readyState === WebSocket.OPEN) {
+    reportedPlayedForTurn = true;
+    ws.send(JSON.stringify({ type: "first_audio_played" }));
+  }
   playQueueTime += buffer.duration / rate;
 
   const entry = { src, gain };
@@ -164,11 +184,43 @@ function clearSilenceTimer() {
 
 function armSilenceTimer() {
   clearSilenceTimer();
-  if (!callActive || muted || toolBusy || endingCall || activeSources.length > 0) return;
-  // Balanced human phone-call patience: 10 s first check-in, 12 s before polite close
-  const delayMs = waitRequested ? 25000 : silencePrompts === 0 ? 10000 : 12000;
+  if (
+    !callActive ||
+    muted ||
+    toolBusy ||
+    endingCall ||
+    activeSources.length > 0 ||
+    SILENCE_BLOCKED_STATES.has(convState)
+  ) {
+    return;
+  }
+  // Patient human phone-call timing:
+  // - Explicit wait request ("okka nimisham" / "ek minute"): 30 s
+  // - Caller paused / thinking / hesitation: 16 s
+  // - Normal completed turn silence: 12 s first check-in, 15 s before polite close
+  const isThinkingOrPaused =
+    convState === "CUSTOMER_THINKING" ||
+    convState === "CUSTOMER_PAUSED" ||
+    recommendedWaitMs >= 1000;
+  const delayMs = waitRequested
+    ? 30000
+    : silencePrompts === 0
+      ? (isThinkingOrPaused ? 16000 : 12000)
+      : 15000;
+
   silenceTimer = setTimeout(() => {
-    if (!callActive || muted || toolBusy || endingCall || activeSources.length > 0 || !ws || ws.readyState !== WebSocket.OPEN) return;
+    if (
+      !callActive ||
+      muted ||
+      toolBusy ||
+      endingCall ||
+      activeSources.length > 0 ||
+      SILENCE_BLOCKED_STATES.has(convState) ||
+      !ws ||
+      ws.readyState !== WebSocket.OPEN
+    ) {
+      return;
+    }
     silencePrompts += 1;
     waitRequested = false;
     if (silencePrompts === 1) {
@@ -193,7 +245,7 @@ async function loadConfig() {
     const cfg = await r.json();
     document.getElementById("title").textContent = `${cfg.agent_name} · ${cfg.company}`;
     voiceSelect.replaceChildren();
-    for (const v of cfg.voices || ["Fola"]) {
+    for (const v of cfg.voices || ["te-in-csagent-5"]) {
       const opt = new Option(v, v);
       if (v === cfg.default_voice) opt.selected = true;
       voiceSelect.append(opt);
@@ -215,6 +267,12 @@ async function startCall(direction = "inbound") {
   toolBusy = false;
   endingCall = false;
   muted = false;
+  convState = "LISTENING";
+  recommendedWaitMs = 0;
+  speechFrames = 0;
+  quietFrames = 0;
+  userSpeakingSent = false;
+  reportedPlayedForTurn = false;
   setLangBadge("te");
   latencyEl.textContent = "Response: — ms";
   startBtn.disabled = true;
@@ -269,7 +327,8 @@ async function startCall(direction = "inbound") {
     workletNode = new AudioWorkletNode(micCtx, "mic-pcm16-processor");
     workletNode.port.onmessage = (event) => {
       if (!muted && ws && ws.readyState === WebSocket.OPEN) {
-        // Detect real mic speech energy to cancel silence timer immediately
+        // Require 3 consecutive ~32 ms frames (~96 ms) of real speech energy
+        // so coughs, clicks, and ambient noise do NOT reset/corrupt silence timers.
         const samples = new Int16Array(event.data);
         let sumSq = 0;
         for (let i = 0; i < samples.length; i += 4) {
@@ -277,8 +336,32 @@ async function startCall(direction = "inbound") {
           sumSq += s * s;
         }
         const rms = Math.sqrt(sumSq / (samples.length / 4));
-        if (rms > 0.025) {
-          if (turnCompleteReceived) armSilenceTimer();
+        // Stronger noise/sneeze guard: require RMS > 0.038 for 4 frames (~128 ms),
+        // or 5 frames (~160 ms) while agent is speaking so sneezes/coughs/background
+        // chatter do not fire false barge-ins. Hold 8 quiet frames before ending speech.
+        const threshold = activeSources.length > 0 ? 0.042 : 0.036;
+        const neededFrames = activeSources.length > 0 ? 5 : 4;
+        if (rms > threshold) {
+          speechFrames += 1;
+          quietFrames = 0;
+          if (speechFrames >= neededFrames) {
+            clearSilenceTimer();
+            silencePrompts = 0;
+            if (!userSpeakingSent) {
+              userSpeakingSent = true;
+              ws.send(JSON.stringify({ type: "vad", speaking: true }));
+            }
+          }
+        } else {
+          quietFrames += 1;
+          if (quietFrames >= 8) {
+            if (userSpeakingSent) {
+              userSpeakingSent = false;
+              ws.send(JSON.stringify({ type: "vad", speaking: false }));
+              if (turnCompleteReceived && activeSources.length === 0) armSilenceTimer();
+            }
+            speechFrames = 0;
+          }
         }
         ws.send(event.data);
       }
@@ -312,10 +395,20 @@ async function startCall(direction = "inbound") {
       setStatus(s[0].toUpperCase() + s.slice(1), s);
       if (s === "speaking") {
         turnCompleteReceived = false;
+        reportedPlayedForTurn = false;
+        clearSilenceTimer();
+      }
+    } else if (msg.type === "conv_state") {
+      convState = msg.state || convState;
+      if (typeof msg.recommended_wait_ms === "number") {
+        recommendedWaitMs = msg.recommended_wait_ms;
+      }
+      if (SILENCE_BLOCKED_STATES.has(convState)) {
         clearSilenceTimer();
       }
     } else if (msg.type === "interrupted") {
       turnCompleteReceived = false;
+      convState = "INTERRUPTED";
       stopPlayback(true);
       clearSilenceTimer();
     } else if (msg.type === "tool_busy") {
@@ -341,8 +434,8 @@ async function startCall(direction = "inbound") {
       if (activeSources.length === 0 && !endingCall) armSilenceTimer();
     } else if (msg.type === "call_ended") {
       endingCall = true;
+      convState = "CALL_ENDING";
       clearSilenceTimer();
-      // Give final short farewell audio at most 1.8 s to drain, then cleanly disconnect
       const remainingMs = playCtx ? Math.max(0, Math.round((playQueueTime - playCtx.currentTime) * 1000)) : 0;
       clearTimeout(closeTimer);
       closeTimer = setTimeout(endCall, remainingMs + 150);
@@ -391,6 +484,12 @@ function endCall() {
   callActive = false;
   turnCompleteReceived = false;
   waitRequested = false;
+  convState = "LISTENING";
+  recommendedWaitMs = 0;
+  speechFrames = 0;
+  quietFrames = 0;
+  userSpeakingSent = false;
+  reportedPlayedForTurn = false;
   clearSilenceTimer();
   stopPlayback(false);
   if (ws) {
