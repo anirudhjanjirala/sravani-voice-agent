@@ -13,6 +13,9 @@ She speaks naturally in everyday **code-mixed Indian phone style** across 4 lang
 > [!NOTE]
 > **Voice & Identity:** Default voice is `te-in-csagent-5` (Telugu-specialist female prebuilt voice). Sravani always maintains transparent AI identity when asked.
 
+> [!IMPORTANT]
+> **Disclaimer:** **Yashoda Hospitals** is an existing, independent healthcare organization. This project is an **independent personal/educational application** and is **NOT officially affiliated with, endorsed by, sponsored by, or operated by Yashoda Hospitals**. Only **publicly available information** has been used purely for application development, testing, and demonstration purposes. Do not use this demo for real patient care or actual medical emergencies (call **108** or **112** for emergencies).
+
 ---
 
 ## Table of Contents
